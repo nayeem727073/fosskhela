@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOSH FAMILY</title>
+    <!-- Importing premium fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* CSS Variables for easy customization */
+        :root {
+            --bg-dark: #0c0c0c;
+            --bg-light: #1a1a1a;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-glow: rgba(255, 255, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-primary);
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle background pattern for texture */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            max-width: 480px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 50px 35px;
+            text-align: center;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            animation: fadeInScale 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Subtle inner glow effect */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.95) translateY(20px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) translateY(0); 
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Welcome Section */
+        .welcome-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #b0b0b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .subtext {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        /* Photo Section */
+        .photo-section {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .photo-section img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Message Section */
+        .message-section {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 35px;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Button Styling */
+        .surprise-btn {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .surprise-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--text-primary);
+            transition: left 0.4s ease-in-out;
+            z-index: -1;
+        }
+
+        .surprise-btn:hover {
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15);
+        }
+
+        .surprise-btn:hover::before {
+            left: 0;
+        }
+
+        .surprise-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Hidden Message */
+        #hidden-message {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--text-primary);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-weight: 400;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            animation: slideUpFade 0.8s ease-out;
+            text-align: left;
+        }
+        
+        #hidden-message strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        /* --- NEW: Futuristic Social Buttons --- */
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* Space between buttons */
+            margin-top: 40px;
+            flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Futuristic glow effect */
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .social-btn:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+
+        .social-btn i {
+            z-index: 1; /* Ensure icon is on top of the glow effect */
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Individual brand colors for hover effect */
+        .social-btn.youtube:hover { color: #FF0000; border-color: #FF0000; }
+        .social-btn.facebook:hover { color: #1877F2; border-color: #1877F2; }
+        .social-btn.gmail:hover { color: #EA4335; border-color: #EA4335; }
+        .social-btn.discord:hover { color: #5865F2; border-color: #5865F2; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .welcome-section h1 { font-size: 2.2rem; }
+            .container { padding: 40px 25px; }
+            .subtext { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <header class="welcome-section">
+            <h1>FOSH FAMILY</h1>
+            <p class="subtext">i just cann't prove how i love p*rn! I masturbate regularly. Everything I do is for my subscribers.</p>
+        </header>
+
+        <!-- Photo Section -->
+        <div class="photo-section">
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyb3MzZmFneG4wbWkyNms5YTJqY3VtOW43emFndjBkZnkwa3BseDhuMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cz7hzNqWaIx68/giphy.gif" alt="FOSH FAMILY GIF">
+        </div>
+
+        <!-- Message Section -->
+        <div class="message-section">
+            <p>“Dear subscribers, this is for You!”</p>
+        </div>
+
+        <!-- Interactive Button -->
+        <button class="surprise-btn" onclick="revealSurprise()">Click for ch#t</button>
+
+        <!-- Hidden Content -->
+        <div id="hidden-message">
+             🥵 Fav Comatezo 🫦 <br>
+            <strong>Future Wife Er kache Ekta e Question🥹</strong><br>
+Mukhe Nibe?😇 <br>
+To decrease population growth, <br>
+Choose masturbation✊🫦
+        </div>
+
+        <!-- NEW: Futuristic Social Buttons -->
+        <div class="social-buttons">
+            <!-- REPLACE "#" WITH YOUR ACTUAL LINKS -->
+            <a href="https://www.youtube.com/@FoshKhela" target="_blank" class="social-btn youtube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="facebook.com/foshbro" target="_blank" class="social-btn facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="imfosh19@gmail.com" target="_blank" class="social-btn gmail" title="Gmail">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="discord.gg/Aecg5jU3Rv" target="_blank" class="social-btn discord" title="Discord">
+                <i class="fa-brands fa-discord"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- NEW: Sound Element -->
+    <!-- Replace the 'src' with your desired sound file URL -->
+    <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-positive-notification-951.mp3" preload="auto"></audio>
+
+    <script>
+        function revealSurprise() {
+            // 1. Premium Confetti Animation: A full-screen, slow-motion burst
+            const count = 200;
+            const defaults = {
+                origin: { y: 0.7 },
+                colors: ['#ffffff', '#e0e0e0', '#a0a0a0'],
+                ticks: 100,
+                gravity: 0.5,
+                drift: 0,
+                shapes: ['circle'],
+                scalar: 0.8
+            };
+
+            function fire(particleRatio, opts) {
+                confetti({
+                    ...defaults,
+                    ...opts,
+                    particleCount: Math.floor(count * particleRatio)
+                });
+            }
+
+            fire(0.25, {
+                spread: 26,
+                startVelocity: 55,
+            });
+            fire(0.2, {
+                spread: 60,
+            });
+            fire(0.35, {
+                spread: 100,
+                decay: 0.91,
+                scalar: 0.8
+            });
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 25,
+                decay: 0.92,
+                scalar: 1.2
+            });
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 45,
+            });
+
+            // 2. Show the hidden message with a smooth animation
+            const message = document.getElementById('hidden-message');
+            message.style.display = 'block';
+
+            // 3. Scroll to the message smoothly
+            setTimeout(() => {
+                message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+
+            // 4. Update button state to prevent spamming
+            const btn = document.querySelector('.surprise-btn');
+            btn.innerText = "Message Revealed";
+            btn.style.cursor = 'not-allowed';
+            btn.style.opacity = '0.5';
+            btn.disabled = true;
+        }
+
+        // NEW: JavaScript for playing sound on social button click
+        document.addEventListener('DOMContentLoaded', () => {
+            const sound = document.getElementById('clickSound');
+            const socialButtons = document.querySelectorAll('.social-btn');
+
+            socialButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Rewind to the start in case it's already playing
+                    sound.currentTime = 0; 
+                    // Play the sound
+                    sound.play().catch(error => {
+                        console.error("Sound playback failed:", error);
+                        // Autoplay was prevented. This is common in modern browsers.
+                        // The sound will play on the next user interaction.
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
